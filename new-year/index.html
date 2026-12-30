@@ -30,12 +30,11 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
 #open {position:absolute;inset:30% 17% 24%;padding:0}
 #open .action {position:absolute;top:113%;left:50%;translate:-50% 0;white-space:nowrap}
 #open .inside,.lid {position:absolute;inset:0;clip-path:polygon(50% 12%,35% 3%,20% 3%,9% 10%,3% 22%,2% 40%,9% 56%,22% 72%,50% 95%,78% 72%,91% 56%,98% 40%,97% 22%,91% 10%,80% 3%,65% 3%)}
-#open .inside {background:linear-gradient(115deg,#eee0ce,#8a776a,#fff3de);display:flex;align-items:center;justify-content:center;gap:1%;opacity:0}
-.inside img {width:41%;height:55%;object-fit:cover;border:2px solid #fff6e7;transform:rotate(-7deg)}
-.inside img+img {transform:rotate(7deg)}
+#open .inside {background:linear-gradient(115deg,#eee0ce,#8a776a,#fff3de);opacity:0}
+.inside img {width:100%;height:100%;object-fit:cover;clip-path:inherit;transform:scale(.91);filter:grayscale(1)}
 .lid {background:url(locket.webp) 50% 55.556%/151.515% 217.39%;opacity:0;transform-origin:left center}
 .opened .lid {animation:open 1.15s ease-in-out forwards}
-.opened .inside {opacity:1}
+#open.opened .inside {opacity:1}
 @keyframes open {0% {opacity:1} 70% {opacity:1} 100% {transform:perspective(80cqw) rotateY(-115deg);opacity:0}}
 #album h2,#globePage h2 {margin-top:5%}
 .hint {font-size:4.2cqw;line-height:1.35}
@@ -43,7 +42,10 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
 .frame {position:relative;width:55cqw;height:25cqw;padding:0;perspective:90cqw}
 .card {position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s}
 .flipped .card {transform:rotateY(180deg)}
-.card img,.note {position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;object-fit:cover;object-position:center 56%}
+.card img,.note {position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;object-fit:cover}
+.card img {filter:grayscale(1);object-position:center 26%}
+.frame:first-child img {object-position:center 37%}
+.frame:last-child img {object-position:center 36%}
 .note {background:#f7e7ce;color:var(--ink);display:grid;place-items:center;padding:2cqw;font:5.8cqw/1.08 var(--script);transform:rotateY(180deg)}
 #choices {display:flex;gap:3cqw}
 #choices button {padding:1cqw;background:#e6d5b8;transform:rotate(-5deg);box-shadow:0 3px 6px #0008}
@@ -53,7 +55,7 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
 #choices [aria-pressed=true] {background:#fff9e7;outline:2px solid #efa856;outline-offset:3px}
 #globe {width:72cqw;position:relative;padding:0}
 .glass {position:relative;display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff8,0 6px 22px #130903}
-.glass img {display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.65) saturate(1.7)}
+.glass img {display:block;width:100%;height:100%;object-fit:cover}
 .glass:after {content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 4cqw #fff9,inset -3cqw -5cqw 7cqw #271105aa;background:radial-gradient(ellipse 20% 8% at 26% 18%,#fffc,transparent),linear-gradient(140deg,#fffa,transparent 35%,transparent 77%,#fff6)}
 .base {display:block;position:relative;width:70%;margin:-5% auto 0;border-radius:12% 12% 20% 20% / 25%;padding:4% 0;color:#4f2b13;background:linear-gradient(90deg,#825024,#e1af69,#fbdfa4,#bd7a36,#6a3d15);border-block:1cqw ridge #eabf7b;font-size:7cqw}
 .flake {position:absolute;width:1cqw;height:1cqw;border-radius:50%;background:white;box-shadow:0 0 3px #fff;animation:snow 2.7s linear both}
@@ -84,7 +86,7 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
 <section id="cover">
   <h1>Another year<br>with you</h1>
   <button id="open" aria-label="Open the locket">
-    <span class="inside"><img src="1.webp" alt=""><img src="3.webp" alt=""></span>
+    <span class="inside"><img src="together.webp" alt="Sya and Ozzie cheek to cheek in the car"></span>
     <i class="lid"></i>
     <span class="action">Open the locket</span>
   </button>
@@ -102,7 +104,7 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
   <h2>A little world for us</h2>
   <p class="hint">Pick a picture, then tap the globe.</p>
   <button id="globe" aria-label="Shake the snow globe">
-    <span class="glass"><img src="3.webp" alt=""></span>
+    <span class="glass"><img src="flowers.webp" alt=""></span>
     <span class="base hand">Sya &amp; Ozzie</span>
   </button>
   <div id="choices"></div>
@@ -112,7 +114,7 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
   <button class="back" aria-label="Back to the globe" data-go="globePage">‹</button>
   <p class="hint" id="prompt">Pull the thread to the right</p>
   <button id="embroidery" aria-label="Stitch the New Year greeting">
-    <img src="3.webp" alt="">
+    <img src="flowers.webp" alt="">
     <span id="message"><span>Happy New Year</span><span>Sya b ♡</span></span>
     <i id="thread"></i>
   </button>
@@ -131,9 +133,9 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
 </main>
 <script>
 const pictures = [
-  {alt:"Two people leaning together on a bench", note:"I’d happily sit here with you and do absolutely nothing, b."},
-  {alt:"Two hands holding a little flower", note:"I made you flowers because I wanted to put some in your hands."},
-  {alt:"A couple watching fireworks", note:"My favourite part of midnight is getting to say it’s another year with you."}
+  {src:"booth.webp", alt:"Sya in fox ears and white sunglasses, with Ozzie looking sideways at her", note:"Look at me trying to keep a straight face, b."},
+  {src:"puppy.webp", alt:"Sya and Ozzie with a curly puppy between them", note:"I think we both got upstaged in this one."},
+  {src:"flowers.webp", alt:"Sya and Ozzie with a sunflower and daisies", note:"You’re still my favourite flower, b."}
 ];
 const byId = id => document.getElementById(id);
 const cover = byId('open');
@@ -162,15 +164,14 @@ document.querySelectorAll('[data-go]').forEach(button => button.onclick = () => 
 cover.onclick = () => {
   cover.disabled = true;
   cover.classList.add('opened');
-  setTimeout(() => show('album'), reduced.matches ? 100 : 1450);
+  setTimeout(() => show('album'), reduced.matches ? 1200 : 2550);
 };
 function flip(frame, turned) {
   frame.classList.toggle('flipped',turned);
   frame.setAttribute('aria-pressed',String(turned));
   frame.setAttribute('aria-label',turned ? frame.querySelector('.note').textContent : frame.querySelector('img').alt);
 }
-pictures.forEach(({alt,note},index) => {
-  const src = (index+1)+'.webp';
+pictures.forEach(({src,alt,note},index) => {
   const frame = document.createElement('button');
   frame.className = 'frame';
   frame.innerHTML = '<span class="card"><img src="'+src+'" alt="'+alt+'"><span class="note">'+note+'</span></span>';
@@ -184,7 +185,7 @@ pictures.forEach(({alt,note},index) => {
 });
 function select(index) {
   Array.from(byId('choices').children).forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
-  globe.querySelector('img').src = embroidery.querySelector('img').src = (index+1)+'.webp';
+  globe.querySelector('img').src = embroidery.querySelector('img').src = pictures[index].src;
 }
 select(2);
 function snow() {
