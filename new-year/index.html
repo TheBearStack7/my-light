@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#291710">
+<title>Another year with you, Sya b</title>
+<style>
+@font-face {font-family:Allura;src:url(allura.ttf);font-display:swap}
+* {box-sizing:border-box}
+:root {--cream:#ffedcf;--ink:#53261e;--script:Allura,cursive}
+body {margin:0;background:radial-gradient(ellipse,#543322,#160e0a 85%);color:var(--cream);font:18px Georgia,serif;display:grid;place-items:center;min-height:100svh}
+main {position:relative;isolation:isolate;width:min(100vw, 66.667svh, 580px);min-width:min(100vw,320px);aspect-ratio:2/3;overflow:hidden;box-shadow:0 15px 60px #0009;container-type:inline-size;background:#351c11}
+main:before {content:"";position:absolute;inset:0;background:url(locket.webp) center/100% 100%;z-index:-2}
+section {position:absolute;inset:0;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:space-evenly;padding:8% 7% 5% 12%;background:linear-gradient(#211009aa,#211009ed)}
+section[hidden] {display:none}
+section:not([hidden]) {animation:appear .55s ease-out}
+@keyframes appear {from {opacity:0;translate:0 1%}}
+h1,h2,p {margin:0;font-weight:normal}
+h1,h2,.hand {font:11cqw/1 var(--script)}
+button {font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
+.action {font:4.3cqw Georgia,serif;padding:3.4cqw 6cqw;border:1px solid #f7e3bfbb;border-radius:50px;background:#2c140e99;box-shadow:0 3px 12px #15090466}
+.action:hover {background:#69352a}
+.back {position:absolute;left:10%;top:2%;width:11cqw;height:11cqw;font-size:6cqw;z-index:2}
+#cover {padding:0;background:linear-gradient(#180c05aa,transparent 25%,transparent 73%,#170b05bd)}
+#cover h1 {position:absolute;top:5%;left:10%;right:3%;font-size:11.5cqw;text-shadow:0 2px 6px #190a02}
+#cover p {position:absolute;bottom:5%;width:80%;left:13%;font-size:4.6cqw;line-height:1.4;text-shadow:0 2px 3px #120802}
+#open {position:absolute;inset:30% 17% 24%;padding:0}
+#open .action {position:absolute;top:113%;left:50%;translate:-50% 0;white-space:nowrap}
+#open .inside,.lid {position:absolute;inset:0;clip-path:polygon(50% 12%,35% 3%,20% 3%,9% 10%,3% 22%,2% 40%,9% 56%,22% 72%,50% 95%,78% 72%,91% 56%,98% 40%,97% 22%,91% 10%,80% 3%,65% 3%)}
+#open .inside {background:linear-gradient(115deg,#eee0ce,#8a776a,#fff3de);display:flex;align-items:center;justify-content:center;gap:1%;opacity:0}
+.inside img {width:41%;height:55%;object-fit:cover;border:2px solid #fff6e7;transform:rotate(-7deg)}
+.inside img+img {transform:rotate(7deg)}
+.lid {background:url(locket.webp) 50% 55.556%/151.515% 217.39%;opacity:0;transform-origin:left center}
+.opened .lid {animation:open 1.15s ease-in-out forwards}
+.opened .inside {opacity:1}
+@keyframes open {0% {opacity:1} 70% {opacity:1} 100% {transform:perspective(80cqw) rotateY(-115deg);opacity:0}}
+#album h2,#globePage h2 {margin-top:5%}
+.hint {font-size:4.2cqw;line-height:1.35}
+.strip {display:flex;flex-direction:column;gap:1.3cqw;padding:2.3cqw;background:#171313;box-shadow:0 8px 25px #0008;transform:rotate(-2deg)}
+.frame {position:relative;width:55cqw;height:25cqw;padding:0;perspective:90cqw}
+.card {position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s}
+.flipped .card {transform:rotateY(180deg)}
+.card img,.note {position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;object-fit:cover;object-position:center 56%}
+.note {background:#f7e7ce;color:var(--ink);display:grid;place-items:center;padding:2cqw;font:5.8cqw/1.08 var(--script);transform:rotateY(180deg)}
+#choices {display:flex;gap:3cqw}
+#choices button {padding:1cqw;background:#e6d5b8;transform:rotate(-5deg);box-shadow:0 3px 6px #0008}
+#choices button:nth-child(2) {transform:rotate(2deg)}
+#choices button:nth-child(3) {transform:rotate(5deg)}
+#choices img {width:15cqw;height:18cqw;display:block;object-fit:cover}
+#choices [aria-pressed=true] {background:#fff9e7;outline:2px solid #efa856;outline-offset:3px}
+#globe {width:72cqw;position:relative;padding:0}
+.glass {position:relative;display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff8,0 6px 22px #130903}
+.glass img {display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.65) saturate(1.7)}
+.glass:after {content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 4cqw #fff9,inset -3cqw -5cqw 7cqw #271105aa;background:radial-gradient(ellipse 20% 8% at 26% 18%,#fffc,transparent),linear-gradient(140deg,#fffa,transparent 35%,transparent 77%,#fff6)}
+.base {display:block;position:relative;width:70%;margin:-5% auto 0;border-radius:12% 12% 20% 20% / 25%;padding:4% 0;color:#4f2b13;background:linear-gradient(90deg,#825024,#e1af69,#fbdfa4,#bd7a36,#6a3d15);border-block:1cqw ridge #eabf7b;font-size:7cqw}
+.flake {position:absolute;width:1cqw;height:1cqw;border-radius:50%;background:white;box-shadow:0 0 3px #fff;animation:snow 2.7s linear both}
+@keyframes snow {0% {translate:0 -75cqw;opacity:0} 25% {opacity:1} 100% {translate:var(--drift) 80cqw;opacity:0}}
+#stitch {background:radial-gradient(ellipse,#a52a32,#590f1c 85%);border:3cqw ridge #6a412c;padding:8%}
+#stitch:before {content:"";position:absolute;inset:0;background:url(locket.webp) right bottom/440%;opacity:.25;mix-blend-mode:luminosity;pointer-events:none}
+#stitch .back {left:2%}
+#embroidery {position:relative;width:100%;height:72cqw;touch-action:none;user-select:none;cursor:grab}
+#embroidery img {width:44cqw;height:52cqw;object-fit:cover;border:1cqw solid #33221c;box-shadow:0 4px 12px #230409}
+#message {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;font:12cqw/1 var(--script);text-shadow:1px 2px #53101c;clip-path:inset(0 100% 0 0)}
+#message span {color:#fff2d6;text-shadow:1px 2px 1px #470a10,0 -1px #b79768;white-space:nowrap}
+#thread {position:absolute;left:0;bottom:-7cqw;width:17cqw;height:9cqw;border-bottom:2px solid #ffedcf;border-radius:50%;transform:translateX(-50%) rotate(22deg)}
+#thread:after {content:"";position:absolute;right:-2cqw;bottom:1cqw;width:9cqw;height:1cqw;background:linear-gradient(#ddd,#807c73,#fff);clip-path:polygon(0 50%,100% 0,100% 100%);transform:rotate(-42deg)}
+#letter {background:#f3e2c3;color:var(--ink);box-shadow:inset 0 0 9cqw #b48a5566;padding:8% 10% 6%}
+#letter h2 {margin-top:6%;font-size:10cqw}
+#letter p {font-size:4.2cqw;line-height:1.42;text-align:left}
+#letter .hand {align-self:flex-end;font-size:8cqw}
+.blank {width:38cqw;height:31cqw;border:1.5cqw solid #fff8e9;box-shadow:0 2px 8px #3c1d1633;transform:rotate(-3deg);display:grid;place-items:center;background:#e7d4b5;font:6cqw var(--script)}
+#letter .action {background:transparent;color:var(--ink);border-color:#875543;box-shadow:none}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .flake {animation:none;top:var(--top)}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="cover">
+  <h1>Another year<br>with you</h1>
+  <button id="open" aria-label="Open the locket">
+    <span class="inside"><img src="1.webp" alt=""><img src="3.webp" alt=""></span>
+    <i class="lid"></i>
+    <span class="action">Open the locket</span>
+  </button>
+  <p>For my Sya b ♡</p>
+</section>
+<section id="album" hidden>
+  <button class="back" aria-label="Back to the locket" data-go="cover">‹</button>
+  <h2>Three little things</h2>
+  <p class="hint">Tap each picture to turn it over.</p>
+  <div class="strip"></div>
+  <button class="action" data-go="globePage">Pick a favourite</button>
+</section>
+<section id="globePage" hidden>
+  <button class="back" aria-label="Back to the pictures" data-go="album">‹</button>
+  <h2>A little world for us</h2>
+  <p class="hint">Pick a picture, then tap the globe.</p>
+  <button id="globe" aria-label="Shake the snow globe">
+    <span class="glass"><img src="3.webp" alt=""></span>
+    <span class="base hand">Sya &amp; Ozzie</span>
+  </button>
+  <div id="choices"></div>
+  <button class="action" data-go="stitch">One more thing</button>
+</section>
+<section id="stitch" hidden>
+  <button class="back" aria-label="Back to the globe" data-go="globePage">‹</button>
+  <p class="hint" id="prompt">Pull the thread to the right</p>
+  <button id="embroidery" aria-label="Stitch the New Year greeting">
+    <img src="3.webp" alt="">
+    <span id="message"><span>Happy New Year</span><span>Sya b ♡</span></span>
+    <i id="thread"></i>
+  </button>
+  <button class="action" id="finish">Tap to stitch</button>
+</section>
+<section id="letter" hidden>
+  <button class="back" aria-label="Back to the greeting" data-go="stitch">‹</button>
+  <h2>Happy 2027, b ♡</h2>
+  <p>First I made you flowers. Then I made you a little light. I still wish I could’ve seen your face when you opened them.</p>
+  <p>So this time I’m leaving a space for us to fill together. I want to be right next to you when we take this one.</p>
+  <div class="blank">January 2027</div>
+  <p>First date of the year, b?</p>
+  <span class="hand">I love you so much.<br>Ozzie</span>
+  <button class="action" data-go="cover">Open it again</button>
+</section>
+</main>
+<script>
+const pictures = [
+  {alt:"Two people leaning together on a bench", note:"I’d happily sit here with you and do absolutely nothing, b."},
+  {alt:"Two hands holding a little flower", note:"I made you flowers because I wanted to put some in your hands."},
+  {alt:"A couple watching fireworks", note:"My favourite part of midnight is getting to say it’s another year with you."}
+];
+const byId = id => document.getElementById(id);
+const cover = byId('open');
+const globe = byId('globe');
+const embroidery = byId('embroidery');
+const finish = byId('finish');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let progress = 0;
+let animation;
+let startX;
+let moved = false;
+function show(id) {
+  document.querySelectorAll('section').forEach(page => page.hidden = page.id !== id);
+  if (id === 'cover') {
+    cover.classList.remove('opened');
+    cover.disabled = false;
+    document.querySelectorAll('.frame').forEach(frame => flip(frame,false));
+    select(2);
+    stitch(0);
+  }
+  if (id === 'globePage') snow();
+  if (id === 'stitch' && progress === 1) finish.focus({preventScroll:true});
+  else byId(id).querySelector('button').focus({preventScroll:true});
+}
+document.querySelectorAll('[data-go]').forEach(button => button.onclick = () => show(button.dataset.go));
+cover.onclick = () => {
+  cover.disabled = true;
+  cover.classList.add('opened');
+  setTimeout(() => show('album'), reduced.matches ? 100 : 1450);
+};
+function flip(frame, turned) {
+  frame.classList.toggle('flipped',turned);
+  frame.setAttribute('aria-pressed',String(turned));
+  frame.setAttribute('aria-label',turned ? frame.querySelector('.note').textContent : frame.querySelector('img').alt);
+}
+pictures.forEach(({alt,note},index) => {
+  const src = (index+1)+'.webp';
+  const frame = document.createElement('button');
+  frame.className = 'frame';
+  frame.innerHTML = '<span class="card"><img src="'+src+'" alt="'+alt+'"><span class="note">'+note+'</span></span>';
+  flip(frame,false);
+  frame.onclick = () => flip(frame,!frame.classList.contains('flipped'));
+  document.querySelector('.strip').append(frame);
+  const choice = document.createElement('button');
+  choice.innerHTML = '<img src="'+src+'" alt="'+alt+'">';
+  choice.onclick = () => {select(index);snow()};
+  byId('choices').append(choice);
+});
+function select(index) {
+  Array.from(byId('choices').children).forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+  globe.querySelector('img').src = embroidery.querySelector('img').src = (index+1)+'.webp';
+}
+select(2);
+function snow() {
+  const glass = globe.querySelector('.glass');
+  glass.querySelectorAll('.flake').forEach(flake => flake.remove());
+  for (let i=0; i<65; i++) {
+    const flake = document.createElement('i');
+    flake.className = 'flake';
+    flake.style.left = Math.random()*100+'%';
+    flake.style.setProperty('--top',Math.random()*100+'%');
+    flake.style.setProperty('--drift',Math.random()*30-15+'cqw');
+    flake.style.animationDelay = Math.random()*.9+'s';
+    flake.style.scale = .35+Math.random();
+    flake.onanimationend = () => {if (!reduced.matches) flake.remove()};
+    glass.append(flake);
+  }
+}
+globe.onclick = snow;
+function stitch(value) {
+  progress = Math.max(0,Math.min(1,value));
+  byId('message').style.clipPath = 'inset(0 '+(1-progress)*100+'% 0 0)';
+  byId('thread').style.left = progress*100+'%';
+  byId('thread').hidden = progress === 1;
+  byId('prompt').textContent = progress === 1 ? 'For you, b ♡' : 'Pull the thread to the right';
+  finish.textContent = progress === 1 ? 'Read my letter' : 'Tap to stitch';
+}
+function sew() {
+  if (progress === 1) return;
+  if (reduced.matches) return stitch(1);
+  cancelAnimationFrame(animation);
+  const initial = progress;
+  const start = performance.now();
+  function step(now) {
+    stitch(initial + (now-start)/2200);
+    if (progress < 1) animation = requestAnimationFrame(step);
+  }
+  animation = requestAnimationFrame(step);
+}
+embroidery.onpointerdown = event => {
+  cancelAnimationFrame(animation);
+  startX = event.clientX - progress * embroidery.clientWidth;
+  moved = false;
+  embroidery.setPointerCapture(event.pointerId);
+};
+embroidery.onpointermove = event => {
+  if (startX === undefined || !embroidery.hasPointerCapture(event.pointerId)) return;
+  const value = (event.clientX-startX)/embroidery.clientWidth;
+  if (Math.abs(value-progress) > .015) moved = true;
+  if (moved) stitch(Math.max(progress,value));
+};
+embroidery.onlostpointercapture = () => {startX = undefined};
+embroidery.onclick = event => {if (!moved || event.detail === 0) sew()};
+finish.onclick = () => progress === 1 ? show('letter') : sew();
+</script>
+</body>
+</html>
+
+
+
