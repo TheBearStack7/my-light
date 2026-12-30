@@ -36,7 +36,17 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
 .opened .lid {animation:open 1.15s ease-in-out forwards}
 #open.opened .inside {opacity:1}
 @keyframes open {0% {opacity:1} 70% {opacity:1} 100% {transform:perspective(80cqw) rotateY(-115deg);opacity:0}}
-#album h2,#globePage h2 {margin-top:5%}
+#album h2,#globePage h2,#prints h2 {margin-top:5%}
+#prints {padding-inline:10% 4%}
+.prints {display:flex;align-items:center;gap:2cqw}
+.prints button {padding:0;transform:rotate(-6deg)}
+.prints button:nth-child(2) {transform:translateY(-3cqw) rotate(2deg)}
+.prints button:last-child {transform:rotate(6deg)}
+.prints img {display:block;width:25cqw;box-shadow:0 5px 14px #100704cc}
+#print-view {background:#28170f;color:var(--cream);border:0;padding:12px;margin:auto;max-height:96svh;text-align:center}
+#print-view::backdrop {background:#120905df}
+#print-view img {display:block;height:min(77svh,780px);max-width:85vw;object-fit:contain;margin:auto}
+#print-view button {padding:12px 16px;font-size:16px}
 .hint {font-size:4.2cqw;line-height:1.35}
 .strip {display:flex;flex-direction:column;gap:1.3cqw;padding:2.3cqw;background:#171313;box-shadow:0 8px 25px #0008;transform:rotate(-2deg)}
 .frame {position:relative;width:55cqw;height:25cqw;padding:0;perspective:90cqw}
@@ -97,10 +107,26 @@ button:focus-visible {outline:3px solid #ffdb8a;outline-offset:4px}
   <h2>Three little things</h2>
   <p class="hint">Tap each picture to turn it over.</p>
   <div class="strip"></div>
+  <button class="action" data-go="prints">Our photo strips</button>
+</section>
+<section id="prints" hidden>
+  <button class="back" aria-label="Back to the pictures" data-go="album">‹</button>
+  <h2>Us in the booth</h2>
+  <p class="hint">Tap a strip to see it up close.</p>
+  <div class="prints">
+    <button><img src="kpix.webp" alt="Our four poses with bubbles"></button>
+    <button><img src="seoul.webp" alt="Our fox ears and sunglasses strip"></button>
+    <button><img src="pretty-4.webp" alt="Our moving strip with the little camera"></button>
+  </div>
   <button class="action" data-go="globePage">Pick a favourite</button>
 </section>
+<dialog id="print-view" aria-label="Photo strip">
+  <img alt="">
+  <button id="playback" hidden>Pause</button>
+  <button id="close-print">Close</button>
+</dialog>
 <section id="globePage" hidden>
-  <button class="back" aria-label="Back to the pictures" data-go="album">‹</button>
+  <button class="back" aria-label="Back to the photo strips" data-go="prints">‹</button>
   <h2>A little world for us</h2>
   <p class="hint">Pick a picture, then tap the globe.</p>
   <button id="globe" aria-label="Shake the snow globe">
@@ -143,6 +169,45 @@ const globe = byId('globe');
 const embroidery = byId('embroidery');
 const finish = byId('finish');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const printView = byId('print-view');
+const enlarged = printView.querySelector('img');
+const playback = byId('playback');
+const motionFrames = [1,2,3,4].map(number => 'pretty-'+number+'.webp');
+let printTimer;
+let printFrame = 0;
+function playPrint(playing) {
+  clearInterval(printTimer);
+  playback.textContent = playing ? 'Pause' : 'Play';
+  if (playing) {
+    printTimer = setInterval(() => {
+      printFrame = (printFrame+1) % motionFrames.length;
+      enlarged.src = motionFrames[printFrame];
+    }, 700);
+  }
+}
+document.querySelectorAll('.prints button').forEach(button => {
+  button.onclick = () => {
+    const photo = button.querySelector('img');
+    const moving = motionFrames.includes(photo.getAttribute('src'));
+    printFrame = motionFrames.length-1;
+    enlarged.src = photo.src;
+    enlarged.alt = photo.alt;
+    playback.hidden = !moving;
+    printView.showModal();
+    playPrint(moving && !reduced.matches);
+  };
+});
+playback.onclick = () => playPrint(playback.textContent === 'Play');
+byId('close-print').onclick = () => printView.close();
+printView.onclose = () => {
+  if (!printView.open) playPrint(false);
+};
+printView.onclick = event => {
+  if (event.target !== printView) return;
+  const box = printView.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) printView.close();
+};
 let progress = 0;
 let animation;
 let startX;
